@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INNO NUTRITION — Wellness, Made for Life</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Arial,sans-serif}
+.inno-hero{position:relative;overflow:hidden;isolation:isolate;background:#F5F2EB;width:100%;height:clamp(300px,33vw,620px);container-type:size}
+.inno-fill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;border-radius:0;background:#E41F28}
+.inno-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;height:auto;display:block;opacity:1}
+.inno-hero.active .inno-fill{animation:wellness-fill 2.35s both}
+.inno-hero.active .inno-brand{animation:wellness-logo .78s 2.35s cubic-bezier(.22,.61,.36,1) both}
+@keyframes wellness-fill{0%{width:0;height:0;border-radius:100px;animation-timing-function:cubic-bezier(.22,.61,.36,1)}17%{width:11.5cqh;height:11.5cqh;border-radius:100px;animation-timing-function:cubic-bezier(.4,0,.2,1)}61.7%{width:87%;height:11.5cqh;border-radius:100px;animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{width:100%;height:100%;border-radius:0}}
+@keyframes wellness-logo{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.inno-hero{height:clamp(210px,62vw,300px)}.inno-brand{width:86%}}
+@media(prefers-reduced-motion:reduce){.inno-hero.active .inno-fill,.inno-hero.active .inno-brand{animation:none}}
+.preview-controls{padding:18px;display:flex;justify-content:center}
+button{font:14px Arial,sans-serif;border:1px solid #ccc;border-radius:24px;padding:10px 18px;background:#fff;color:#161616;cursor:pointer}
+button:focus-visible{outline:2px solid #E41F28;outline-offset:4px}
+</style></head><body>
+<section class="inno-hero" id="inno-hero" aria-label="INNO NUTRITION"><div class="inno-fill" aria-hidden="true"></div><img class="inno-brand" src="INNO_Horizontal_White.png" alt="INNO NUTRITION"></section>
+<div class="preview-controls"><button type="button" id="replay">Replay animation</button></div>
+<script>
+const hero=document.getElementById('inno-hero');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let entered=false;
+function restart(){hero.classList.remove('active');if(reduce.matches)return;void hero.offsetWidth;hero.classList.add('active')}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(([entry])=>{if(entry.intersectionRatio>=.4&&!entered){entered=true;restart()}else if(entry.intersectionRatio<.05){entered=false;hero.classList.remove('active')}},{threshold:[0,.05,.4]});observer.observe(hero)}else{restart()}
+document.getElementById('replay').addEventListener('click',restart);
+</script></body></html>

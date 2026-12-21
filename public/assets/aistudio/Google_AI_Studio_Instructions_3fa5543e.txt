@@ -1,0 +1,14 @@
+INNO NUTRITION — 01 Hero | Contemporary Wellness
+
+Replace only the existing INNO NUTRITION hero section. Preserve all existing navigation, project sections, and other projects. Use the provided transparent PNG INNO_Horizontal_White.png as the only visible brand wordmark. Do not redraw, typeset, stretch, distort, or regenerate the logo. The logo was reconstructed from the earlier horizontal brand asset; maintain the supplied proportions. No slogan, product photo, text or decorative badge.
+
+Animation (play once; full timeline 4 seconds):
+0.00–0.40s: a red circle grows from the center of a warm ivory background (#F5F2EB).
+0.40–1.45s: circle smoothly expands horizontally into a rounded capsule-shaped graphic, 87% of the hero width, centered.
+1.45–2.35s: red shape expands vertically and horizontally, corners gradually become square, until it fills the hero entirely (#E41F28).
+2.35–3.13s: white logo fades into its centered final position without scale or deformation.
+3.13–4.00s and onward: hold the completed red hero. Do not restart automatically while visible.
+
+Desktop hero height clamp(300px, 33vw, 620px); mobile clamp(210px, 62vw, 300px). Use logo width 76% desktop, 86% mobile, auto height. Clip all movement inside hero. Use smooth ease-in-out motion, no bounce. On deliberate re-entry after leaving the viewport, replay once via IntersectionObserver; reset when intersection ratio < 0.05 and restart when >= 0.4. Show the completed static frame with prefers-reduced-motion. Use INNO_01_Wellness_Hero.png as static fallback only, never stack it with the transparent logo.
+
+Use the included HTML as an implementation reference. Remove Replay animation button in production. Preview GIF loops only to demonstrate motion, not as a production asset.
